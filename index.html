@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHANDU (CHANDRA)™ — Match Countdown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1103873605121717');
+fbq('track', 'PageView');
+</script>
+
+<style>
+:root{--accent:#ff2b2b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Montserrat;color:#fff}
+
+.bg{
+position:fixed;inset:0;
+background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.75)),
+url("https://i.ibb.co/QZrRMby/background.jpg");
+background-size:cover;background-position:center;z-index:-2
+}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+
+.wrap{
+min-height:100vh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;padding:24px
+}
+
+.logo-box{
+padding:10px 16px;border-radius:18px;
+background:rgba(255,255,255,.08);margin-bottom:12px
+}
+.logo-box img{height:80px}
+
+h1{font-family:Cinzel;font-size:26px;margin:6px 0}
+.subtitle{font-size:13px;opacity:.9}
+
+.timers{display:flex;gap:20px;margin:26px 0}
+
+.dial{
+width:130px;height:130px;border-radius:50%;
+background:radial-gradient(circle at 30% 20%,#ff8a8a,var(--accent));
+display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.time{font-size:50px;font-weight:800}
+.label{font-size:12px}
+
+.btn{
+margin-top:20px;
+display:inline-flex;align-items:center;gap:10px;
+padding:16px 30px;border-radius:40px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+color:#fff;text-decoration:none;font-weight:800;
+animation:pulse 1.5s infinite
+}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+.live{
+background:linear-gradient(135deg,#ff0000,#ff6a00)!important;
+animation:blink 1s infinite
+}
+@keyframes blink{50%{opacity:.5}}
+
+.ad{
+position:fixed;bottom:0;left:0;right:0;
+background:#0c7a6b;padding:8px;font-size:13px;font-weight:600
+}
+</style>
+</head>
+
+<body>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1103873605121717&ev=PageView&noscript=1"/>
+</noscript>
+
+<div class="bg"></div><div class="overlay"></div>
+
+<main class="wrap">
+
+<div class="logo-box">
+<img src="https://i.ibb.co/TBnRgy8Y/logo.png">
+</div>
+
+<h1>👑 CHANDU (CHANDRA)™ 👑</h1>
+<div class="subtitle">CRICKET KI DUNIYA KA BADSHAH</div>
+
+<!-- ONLY 2 CIRCLES -->
+<div class="timers">
+  <div class="dial">
+    <div class="time" id="m">01</div>
+    <div class="label">MINUTES</div>
+  </div>
+  <div class="dial">
+    <div class="time" id="s">00</div>
+    <div class="label">SECONDS</div>
+  </div>
+</div>
+
+<div>India's Most Accurate Telegram Channel</div>
+<div style="margin-top:10px">
+72/74 IPL Match Pass ⚡<br>
+30/32 TNPL Match Pass ⚡
+</div>
+
+<a id="joinBtn" class="btn" href="https://t.me/+2a5xZ_tOTRpiNDg9" target="_blank">
+🚀 SUBSCRIBE NOW
+</a>
+
+<br><br>💰 MAUKA HAI CRORE KAMANE KA 💰
+
+</main>
+
+<div class="ad">Advertisement By @Ravanoma0</div>
+
+<script>
+// 🔥 FIXED 1 MINUTE COUNTDOWN
+let seconds = 60;
+const s = document.getElementById("s");
+const m = document.getElementById("m");
+const btn = document.getElementById("joinBtn");
+let liveTracked=false;
+
+m.textContent = "01";
+
+setInterval(()=>{
+  seconds--;
+  if(seconds<=0){
+    s.textContent="00";
+    btn.textContent="🔴 LIVE — JOIN NOW";
+    btn.classList.add("live");
+    if(!liveTracked && typeof fbq==="function"){
+      fbq('track','ViewContent',{content_name:'Match Live'});
+      liveTracked=true;
+    }
+    return;
+  }
+  s.textContent = String(seconds).padStart(2,"0");
+},1000);
+// Lead tracking
+btn.addEventListener("click",()=>{
+  if(typeof fbq==="function"){
+    fbq('track','Lead',{content_name:'Telegram Join'});
+  }
+});
+</script>
+
+</body>
+</html>
